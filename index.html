@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKAKSPRODUK - Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS DASAR --- */
+        :root {
+            --bg-dark: #0f172a;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            background: var(--bg-dark);
+            color: #fff;
+            line-height: 1.6;
+            padding-top: 190px;
+        }
+
+        /* --- HEADER FIXED (NAMA TOKO KECIL & KEREN) --- */
+        .fixed-top {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        header { padding: 1.5rem 1rem 10px 1rem; text-align: center; }
+        
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 1.4rem; 
+            cursor: pointer;
+            letter-spacing: 2px;
+            font-weight: 800;
+            background: linear-gradient(to right, #3b82f6, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            /* Layout untuk logo kanan */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* CSS Logo - Diperbesar agar jelas (Rasio 1:1) */
+        .logo-header {
+            width: 30px; /* Ukuran diperbesar sedikit */
+            height: 30px; /* Rasio tetap 1:1 */
+            object-fit: cover;
+            border-radius: 6px; /* Sedikit melengkung */
+            -webkit-text-fill-color: initial; 
+        }
+
+        .nav-container {
+            max-width: 700px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            padding: 0 15px;
+        }
+
+        .nav-btn {
+            padding: 12px 5px;
+            font-size: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            font-weight: 800;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn-medsos { background: #3b5998; }
+        .btn-backup { background: #8e44ad; }
+        .btn-plugin { background: #f39c12; }
+        .btn-map { background: #c0392b; }
+
+        .nav-btn.active { outline: 3px solid #fff; box-shadow: 0 0 20px rgba(255,255,255,0.4); }
+
+        /* --- PRODUK CARD --- */
+        .container {
+            max-width: 1200px;
+            margin: 10px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+
+        .slider {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .slides { display: flex; height: 100%; transition: transform 0.5s ease; }
+        .slides img { width: 100%; height: 100%; flex-shrink: 0; object-fit: cover; }
+
+        .slide-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(0,0,0,0.6); color: white; border: none;
+            width: 35px; height: 35px; border-radius: 50%; cursor: pointer; z-index: 10;
+        }
+        .prev { left: 10px; } .next { right: 10px; }
+
+        .info { padding: 20px; text-align: center; }
+        .price { color: #4ade80; font-weight: 800; font-size: 1.3rem; margin: 12px 0; display: block; }
+
+        .btn-main {
+            width: 100%; padding: 12px; margin-top: 8px;
+            border: none; border-radius: 8px; cursor: pointer; font-weight: bold; color: white;
+        }
+        .desc-btn { background: #3b82f6; }
+        .order-btn { background: #22c55e; }
+
+        /* --- MEDSOS PAGE --- */
+        #medsos-page { display: none; max-width: 600px; margin: 20px auto; padding: 0 20px; }
+        .medsos-card {
+            background: #1e293b; border-radius: 20px; padding: 30px;
+            text-align: center; margin-bottom: 20px; border: 1px solid #334155;
+        }
+        .medsos-card img { width: 60px; margin-bottom: 15px; }
+        .btn-medsos-action {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            width: 100%; padding: 12px; border-radius: 12px; text-decoration: none;
+            color: white; font-weight: bold; transition: 0.3s; margin-top: 10px;
+        }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); justify-content: center; align-items: center;
+            z-index: 2000; backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: #1e293b; padding: 25px; width: 85%; max-width: 450px;
+            max-height: 80vh; overflow-y: auto; border-radius: 20px; border: 1px solid #3b82f6;
+        }
+        .modal-content ul { padding-left: 20px; margin: 15px 0; text-align: left; }
+        .modal-content li { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 5px; }
+
+        footer { text-align: center; padding: 40px 20px; background: #1a1a1a; color: #888; }
+
+        @media (max-width: 600px) {
+            .nav-container { grid-template-columns: repeat(2, 1fr); }
+            body { padding-top: 210px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="fixed-top">
+        <header>
+            <h1 onclick="filterProduct('all')">
+                🚀 AKAKSPRODUK 
+                <img src="https://i.ibb.co.com/LzmWDDk5/20260418-153021.png" class="logo-header">
+            </h1>
+        </header>
+        <div class="nav-container">
+            <button class="nav-btn btn-medsos" onclick="showMedsos()">Medsos</button>
+            <button class="nav-btn btn-backup" onclick="filterProduct('backup')">Backup</button>
+            <button class="nav-btn btn-plugin" onclick="filterProduct('plugin')">Plugin</button>
+            <button class="nav-btn btn-map" onclick="filterProduct('map')">Map</button>
+        </div>
+    </div>
+
+    <div class="container" id="product-container">
+        <div class="card" data-category="backup">
+            <div class="slider">
+                <div class="slides" id="slide3">
+                    <img src="https://i.ibb.co.com/RGhkzfym/IMG-20260329-WA0009.jpg">
+                    <img src="https://i.ibb.co.com/8gFkd2d4/IMG-20260329-WA0010.jpg">
+                    <img src="https://i.ibb.co.com/HfDW34Pn/IMG-20260329-WA0012.jpg">
+                </div>
+                <button class="slide-btn prev" onclick="slide('slide3', -1)">‹</button>
+                <button class="slide-btn next" onclick="slide('slide3', 1)">›</button>
+            </div>
+            <div class="info">
+                <h3>BACKUP MMORPG PREMIUM</h3>
+                <div class="price">Rp 35.000</div>
+                <button class="btn-main desc-btn" onclick="openDesc('modal3')">Lihat Deskripsi</button>
+                <button class="btn-main order-btn" onclick="order('BACKUP MMORPG')">Order Sekarang</button>
+            </div>
+        </div>
+
+        <div class="card" data-category="backup">
+            <div class="slider">
+                <div class="slides" id="slide1">
+                    <img src="https://i.ibb.co.com/9m7jsBt2/download.webp">
+                    <img src="https://i.ibb.co.com/KR3kLry/20260418-005306.jpg">
+                </div>
+                <button class="slide-btn prev" onclick="slide('slide1', -1)">‹</button>
+                <button class="slide-btn next" onclick="slide('slide1', 1)">›</button>
+            </div>
+            <div class="info">
+                <h3>BACKUP DONUT SMP</h3>
+                <div class="price">Rp 30.000</div>
+                <button class="btn-main desc-btn" onclick="openDesc('modal1')">Lihat Deskripsi</button>
+                <button class="btn-main order-btn" onclick="order('BACKUP DONUT SMP')">Order Sekarang</button>
+            </div>
+        </div>
+
+        <div class="card" data-category="backup">
+            <div class="slider">
+                <div class="slides" id="slide2">
+                    <img src="https://via.placeholder.com/1216x768?text=Lifesteal+1">
+                    <img src="https://via.placeholder.com/1216x768?text=Lifesteal+2">
+                </div>
+                <button class="slide-btn prev" onclick="slide('slide2', -1)">‹</button>
+                <button class="slide-btn next" onclick="slide('slide2', 1)">›</button>
+            </div>
+            <div class="info">
+                <h3>BACKUP LIFESTEAL SMP</h3>
+                <div class="price">Rp 25.000</div>
+                <button class="btn-main desc-btn" onclick="openDesc('modal2')">Lihat Deskripsi</button>
+                <button class="btn-main order-btn" onclick="order('BACKUP LIFESTEAL SMP')">Order Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="medsos-page">
+        <div class="medsos-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3670/3670051.png" alt="WA">
+            <h2>WhatsApp Channel</h2>
+            <a href="https://whatsapp.com/channel/0029VbCSk2o8PgsDYobqSP2M" target="_blank" class="btn-medsos-action" style="background:#25D366">Follow Channel</a>
+        </div>
+        <div class="medsos-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok">
+            <h2>TikTok</h2>
+            <a href="https://www.tiktok.com/@rakaajaa79?_r=1&_t=ZS-95d2MVJPcIP" target="_blank" class="btn-medsos-action" style="background:#000">Follow TikTok</a>
+        </div>
+        <div class="medsos-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+            <h2>YouTube</h2>
+            <a href="https://youtube.com/@kaizoy_p3d?si=D0DwII6gs_1qVVqc" target="_blank" class="btn-medsos-action" style="background:#FF0000">Subscribe</a>
+        </div>
+    </div>
+
+    <div id="modal-container">
+        <div class="modal" id="modal1">
+            <div class="modal-content">
+                <h3>Detail Backup Donut SMP</h3>
+                <p style="color: #4ade80;">✅ Support Java & Bedrock</p>
+                <ul>
+                    <li>File Backup Premium & Aman</li>
+                    <li>Konfigurasi Rank Mirip Donut SMP</li>
+                    <li>Sistem Ekonomi & Shop Seimbang</li>
+                    <li>Optimasi Performa Server</li>
+                </ul>
+                <button class="btn-main" style="background:#ff4757" onclick="closeDesc('modal1')">Tutup</button>
+            </div>
+        </div>
+
+        <div class="modal" id="modal2">
+            <div class="modal-content">
+                <h3>Detail Lifesteal SMP</h3>
+                <p>✅ Plugin Lifesteal Custom<br>✅ Sistem Heart-Withdraw</p>
+                <button class="btn-main" style="background:#ff4757" onclick="closeDesc('modal2')">Tutup</button>
+            </div>
+        </div>
+
+        <div class="modal" id="modal3">
+            <div class="modal-content">
+                <h3>BACKUP MMORPG FULL VERSION</h3>
+                <p style="color: #4ade80; font-weight: bold; text-align: center;">SUPPORT JAVA & BEDROCK (MCPE)</p>
+                <p><strong>🔥 Fitur Utama:</strong></p>
+                <ul>
+                    <li>Senjata Legend (Full Efek, Sound, Custom Icon di MCPE)</li>
+                    <li>Custom World Iris Premium (Generasi Dunia Realistik)</li>
+                    <li>16 Ranks & Kit System (Default - Owner)</li>
+                    <li>Jobs System (Pekerjaan) & Quest (Misi)</li>
+                    <li>Realistic Season & Realistic Fishing</li>
+                    <li>Arena PVP Area & AFK Zone</li>
+                    <li>RTP, Shop, Bank, Vote, Claimland (Protection)</li>
+                </ul>
+                <p><strong>🔌 Bonus Plugin Premium:</strong></p>
+                <ul>
+                    <li>Iris (World Gen), MMOItems, Items Adder, & 7+ Plugin Premium lainnya sudah termasuk!</li>
+                </ul>
+                <button class="btn-main" style="background:#ff4757" onclick="closeDesc('modal3')">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 <b>AKAKSPRODUK</b> <br>
+        <small>WhatsApp: 0881-5825-403</small>
+    </footer>
+
+    <script>
+        function showMedsos() {
+            document.getElementById('product-container').style.display = 'none';
+            document.getElementById('medsos-page').style.display = 'block';
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('.btn-medsos').classList.add('active');
+        }
+
+        function filterProduct(category) {
+            document.getElementById('medsos-page').style.display = 'none';
+            document.getElementById('product-container').style.display = 'grid';
+            const cards = document.querySelectorAll('.card');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            if(category !== 'all') {
+                const activeBtn = document.querySelector('.btn-' + category);
+                if(activeBtn) activeBtn.classList.add('active');
+            }
+            cards.forEach(card => {
+                card.style.display = (category === 'all' || card.getAttribute('data-category') === category) ? 'block' : 'none';
+            });
+        }
+
+        let sliderStates = {};
+        function slide(id, dir) {
+            if (!sliderStates[id]) sliderStates[id] = 0;
+            const container = document.getElementById(id);
+            const total = container.children.length;
+            sliderStates[id] = (sliderStates[id] + dir + total) % total;
+            container.style.transform = `translateX(-${sliderStates[id] * 100}%)`;
+        }
+
+        function openDesc(id) { document.getElementById(id).style.display = "flex"; document.body.style.overflow = "hidden"; }
+        function closeDesc(id) { document.getElementById(id).style.display = "none"; document.body.style.overflow = "auto"; }
+
+        function order(productName) {
+            const phone = "628815825403";
+            const text = encodeURIComponent("Halo Admin, saya ingin order produk: " + productName);
+            window.open(`https://wa.me/${phone}?text=${text}`);
+        }
+    </script>
+</body>
+</html>
